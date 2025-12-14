@@ -1,0 +1,27 @@
+﻿@extends('layouts.app')
+
+@section('title', 'Courses')
+
+@section('content')
+<div class="container py-4">
+    <h1 class="mb-4">Available Courses</h1>
+
+    @if($courses->count())
+        <div class="row">
+            @foreach($courses as $course)
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ $course->title }}</h5>
+                            <p class="card-text text-truncate">{{ $course->description }}</p>
+                            <a href="{{ route('courses.show', $course->id) }}" class="mt-auto btn btn-primary">Open course</a>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <p>No courses available.</p>
+    @endif
+</div>
+@endsection
